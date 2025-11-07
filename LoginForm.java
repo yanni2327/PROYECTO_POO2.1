@@ -292,70 +292,12 @@ public class LoginForm extends Application {
         loginButton.setOnAction(event -> handleLogin(emailField, passwordField, primaryStage));
         passwordField.setOnAction(e -> loginButton.fire());
 
-        // ===== SEPARADOR CON "O" =====
-        HBox separatorBox = new HBox(10);
-        separatorBox.setAlignment(Pos.CENTER);
-        Region line1 = new Region();
-        Region line2 = new Region();
-        HBox.setHgrow(line1, Priority.ALWAYS);
-        HBox.setHgrow(line2, Priority.ALWAYS);
-        line1.setStyle("-fx-background-color: #e5e7eb; -fx-pref-height: 1;");
-        line2.setStyle("-fx-background-color: #e5e7eb; -fx-pref-height: 1;");
-        Label orLabel = new Label("or");
-        orLabel.setFont(Font.font("System", FontWeight.NORMAL, 12));
-        orLabel.setTextFill(Color.web("#9ca3af"));
-        separatorBox.getChildren().addAll(line1, orLabel, line2);
-
-        // ===== BOTÓN CREAR CUENTA =====
-        Button createAccountButton = new Button("Create New Account");
-        createAccountButton.setPrefHeight(45);
-        createAccountButton.setMaxWidth(Double.MAX_VALUE);
-        createAccountButton.setFont(Font.font("System", FontWeight.SEMI_BOLD, 14));
-        createAccountButton.setCursor(Cursor.HAND);
-        createAccountButton.setStyle(
-            "-fx-background-color: white; " +
-            "-fx-text-fill: #10b981; " +
-            "-fx-border-color: #10b981; " +
-            "-fx-border-width: 2; " +
-            "-fx-border-radius: 10; " +
-            "-fx-background-radius: 10;"
-        );
-        createAccountButton.setOnMouseEntered(e -> 
-            createAccountButton.setStyle(
-                "-fx-background-color: #ecfdf5; " +
-                "-fx-text-fill: #059669; " +
-                "-fx-border-color: #059669; " +
-                "-fx-border-width: 2; " +
-                "-fx-border-radius: 10; " +
-                "-fx-background-radius: 10;"
-            )
-        );
-        createAccountButton.setOnMouseExited(e -> 
-            createAccountButton.setStyle(
-                "-fx-background-color: white; " +
-                "-fx-text-fill: #10b981; " +
-                "-fx-border-color: #10b981; " +
-                "-fx-border-width: 2; " +
-                "-fx-border-radius: 10; " +
-                "-fx-background-radius: 10;"
-            )
-        );
-        createAccountButton.setOnAction(e -> {
-            Alert info = new Alert(Alert.AlertType.INFORMATION);
-            info.setTitle("Create Account");
-            info.setHeaderText(null);
-            info.setContentText("Registration feature coming soon!\nPlease contact an administrator.");
-            info.showAndWait();
-        });
-
-        // ===== ENSAMBLAR CARD =====
+        // ===== ENSAMBLAR CARD (SIN SEPARADOR NI BOTÓN DE CREAR CUENTA) =====
         loginCard.getChildren().addAll(
             titleBox,
             emailBox,
             passwordBox,
-            loginButton,
-            separatorBox,
-            createAccountButton
+            loginButton
         );
 
         // Centrar card
@@ -365,7 +307,7 @@ public class LoginForm extends Application {
 
         mainContainer.getChildren().addAll(titleBar, centerContainer);
 
-        Scene scene = new Scene(mainContainer, 480, 680);
+        Scene scene = new Scene(mainContainer, 480, 580);
         primaryStage.setScene(scene);
         primaryStage.setTitle("CeluCenter - Login");
         primaryStage.show();
